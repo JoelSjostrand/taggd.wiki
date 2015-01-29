@@ -43,7 +43,7 @@ Each barcode is prepended SAM-style like so B0:Z:ACGTTCGAGTTC, while the attribu
     <????/<75<<?BB?BFFC>F;/;>AA>EF>>CHD09/9CA?E/7D?GGDF<55=@@95<AAEEE+@C66AE,AEEFFCFFFFBB=ED9CEBBC.A.@..8A-@>D7C>-555AC=-5-5C-*++5*-55C
     ...
 
-In addition, a tab-delimited result file with information from the search algorithm is produced, _outname.results_, e.g.:
+In addition, a tab-delimited result file with information from the search algorithm is produced, _outname.results.tsv_, e.g.:
 
     Annotation	Match_result Barcode	Edit_distance Ambiguous_top_hits Qualified_candidates Raw_candidates	Last_position Approx_insertions Approx_deletions
     M00275:102:000000000-A33TB:1:1101:13977:2680/2	MATCHED_UNAMBIGUOUSLY	ACGCAGGTCTTGATAGGCCCTTGAACT	7	1	1	87	23	0	4
