@@ -4,7 +4,7 @@ TagGD is a tool to create ("multiplex") and search for ("demultiplex") unique ge
 It's main strength is that the demultiplexing algorithm can cope with a large amount of simultaneous barcodes, and also allow for indels when demultiplexing. It uses a kmer-based algorithm internally, and the user can tune several parameters.
 
 TagGD has been published in [PLoS One](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0057521).
-The multiplexer is available as C++ code from [another GitHub repository](https://github.com/pelinakan/UBD.git), along with the **old C++ version of the demultiplexer**. This repository contains the **new python version of the demultiplexer**.
+The multiplexer is available as C++ code from [another GitHub repository](https://github.com/pelinakan/UBD.git), along with the **old C++ version of the demultiplexer**. This repository contains the **new python/cython version of the demultiplexer**.
 
 For inquiries, please send an email to joel.sjostrand@gmail.com, or jose.fernandez.navarro@scilifelab.se.
 
