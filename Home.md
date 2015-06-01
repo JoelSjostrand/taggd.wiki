@@ -6,11 +6,11 @@ It's main strength is that the demultiplexing algorithm can cope with a large am
 TagGD has been published in [PLoS One](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0057521).
 The multiplexer is available as C++ code from [another GitHub repository](https://github.com/pelinakan/UBD.git), along with the **old C++ version of the demultiplexer**. This repository contains the **new python version of the demultiplexer**.
 
-For inquiries, please send an email to joel.sjostrand@scilifelab.se, or jose.fernandez.navarro@scilifelab.se.
+For inquiries, please send an email to joel.sjostrand@gmail.com, or jose.fernandez.navarro@scilifelab.se.
 
 ## Demultiplexer
 
-The demultiplexer takes as input a file with sequence reads, and a file with the true barcodes and additional properties. Every read is processed looking for a matching barcode, and if found, it is augmented with the barcode and the attributes of the barcode.
+The demultiplexer takes as input a file with sequence reads, and a file with the true barcodes and additional properties. Every read is processed looking for a matching barcode, and if found, it is augmented with the barcode and the attributes of the barcode. It is parallelized to make full use of all machine cores.
 
 ### Input
 
