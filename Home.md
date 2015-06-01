@@ -31,7 +31,7 @@ TagGD uses the same format for outputted reads as the input file. Every read wil
 2. _outname.ambiguous.fq_ -- ambiguously mapped reads. Every read will appear multiple times, but augmented with the different barcodes it matched.
 3. _outname.unmatched.fq_ -- unmatched reads.
 
-Each barcode is prepended SAM-style like so B0:Z:ACGTTCGAGTTC, while the attributes are prepended like so B1:Z:myattrib, B2:Z:anotherattrib. For instance, for a BAM file:
+Each barcode is appended SAM-style like so B0:Z:ACGTTCGAGTTC, while the attributes are appended like so B1:Z:myattrib, B2:Z:anotherattrib. For instance, for a BAM file:
 
     @M00275:102:000000000-A33TB:1:1101:13977:2680/2 B0:Z:ACGCAGGTCTTGATAGGCCCTTGAACT B1:Z:200 B2:Z:296
     AATGCAGTATATAGCCCTTGAGCTCTTTTTTTAAAACTACACCTCATTTTCGAGATTGTAAAGGGAGGTTTTGTGAAGTTCTAAAAGGTTCTAGTTTGAAGGTCGGCCTTGTAGATTAAAACGAAGGTTAC
@@ -52,13 +52,6 @@ In addition, a tab-delimited result file with information from the search algori
     M00275:102:000000000-A33TB:1:1101:13977:2680/2	MATCHED_UNAMBIGUOUSLY	ACGCAGGTCTTGATAGGCCCTTGAACT	7	1	1	87	23	0	4
     ...
 
-### Crucial options
-* _start_position_: the barcode start position in the reads. The length is deduced from the true barcodes.
-* _k_: The search algorithm uses a kmer-based approach to search for and narrow down matching barcodes. The smaller the length k, the longer the running time, while a bigger k yields worse precision.
-* _max_edit_distance_: The maximum allowed edit distance between a found barcode and the read for the barcode to be considered matching. It is vital that this is smaller than the minimum edit distance between true barcodes. The higher max edit distance, the more found reads (and longer running time).
-* _metric_: The distance metric to use. The default is a local alignment score, penalizing indels and substitutions with 1, while not counting flanking indels.
-* _overhang_: The number of flanking bases to add to the barcode search region to allow for insertions. A large overhang increases the running time.
-
 ### Building and running TagGD demultiplexer
 See INSTALL file for more info. Typically, to install,
 
@@ -67,10 +60,10 @@ See INSTALL file for more info. Typically, to install,
 
 Typically, for displaying user options,
 
-    taggd_demultiplex.py -h
+    taggd_demultiplex.py --help
 
 Typically, for running,
 
-    taggd_demultiplex.py --k 7 --max_edit_distance 7 --overhang 3 --metric Subglobal ./barcodes.txt ./reads.fastq ./output
+    taggd_demultiplex.py --k 7 --max_edit_distance 7 --overhang 3 --metric Subglobal ./true_barcodes.tsv ./reads.fq ./output_prefix
 
 
