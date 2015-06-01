@@ -10,7 +10,7 @@ For inquiries, please send an email to joel.sjostrand@gmail.com, or jose.fernand
 
 ## Demultiplexer
 
-The demultiplexer takes as input a file with sequence reads, and a file with the true barcodes and additional properties. Every read is processed looking for a matching barcode, and if found, it is augmented with the barcode and the attributes of the barcode. It is parallelized to make full use of all machine cores.
+The demultiplexer takes as input a file with sequence reads, and a file with the true barcodes and additional properties. Every read is processed looking for a matching barcode, and if found, it is augmented with the barcode and the attributes of the barcode. It is written in cython and is parallelized to make full use of all machine cores.
 
 ### Input
 
@@ -53,7 +53,7 @@ In addition, a tab-delimited result file with information from the search algori
     ...
 
 ### Building and running TagGD demultiplexer
-See INSTALL file for more info. Typically, to install,
+See INSTALL file for more info. If you encounter errors while building, try adding cython to your environment. Typically, to install,
 
     python setup.py build
     python setup.py install
